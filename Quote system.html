@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Quote</title>
+   
+</head>
+
+<body>
+
+<div id="freeZone">
+    <h2>Free Quote of the Day</h2>
+    <p>"The journey of a thousand miles begins with a single step."</p>
+</div>
+
+<hr>
+
+<div id="premiumZone" style="filter: blur(8px); opacity: 0.3; pointer-events: none; transition: 1s; border: 2px dashed gray; padding: 20px; margin-top: 30px;">
+<h2>💎 Premium Legend Content</h2>
+<p style="font-style: italic; font-size: 20px;">"The secret of getting ahead is getting started."</p>
+
+<img src="" width="50">
+</div>
+
+
+<div id="paywall" style="margin-top: 20px; background: #fff3cd; padding: 15px; border-radius: 10px; display: inline-block;">
+<p>This wisdom is locked!</p>
+<button onclick="window.location.href='payment.html'" style="background: gold; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 5px;">
+Unlock Premium Now ($9.99)
+</button>
+</div>
+
+
+<script>
+window.onload = function() {
+    // 1. Tell the browser to look at the address bar
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // 2. Get the elements from the page
+    const premium = document.getElementById("premiumZone");
+    const paywall = document.getElementById("paywall");
+
+    // 3. Check if the URL says "status=paid"
+    if (urlParams.get('status') === 'paid') {
+        // Remove the blur and make it clear
+        premium.style.filter = "none";
+        premium.style.opacity = "1";
+        premium.style.pointerEvents = "auto";
+        premium.style.borderColor = "gold";
+        
+        // Change the paywall box to a success message
+        paywall.innerHTML = "<h3 style='color: green;'>✅ Legend Access Activated!</h3>";
+        
+        // Optional: Change background to celebrate!
+        document.body.style.backgroundColor = "#f0fff0";
+    }
+};
+</script>
+
+    <footer style="margin-top: 50px; font-family: sans-serif; color: gray;">
+        <hr>
+        <p>Created with code by <strong>Jitesh Singh</strong></p>
+    </footer>
+</body>
+</html>

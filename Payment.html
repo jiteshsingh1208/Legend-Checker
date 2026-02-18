@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Portal</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            padding-top: 50px;
+        }
+        .payment-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 350px;
+        }
+        .price {
+            font-size: 32px;
+            color: #28a745;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .pay-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .pay-button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: none; /* Starts hidden */
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-card">
+    <h2>Secure Checkout</h2>
+    <p>You are buying <strong>Premium Access</strong></p>
+    <div class="price">$9.99</div>
+    
+    <p style="color: #666; font-size: 14px;">(This is a simulation. No real money will be taken.)</p>
+    
+    <div class="loader" id="loadingCircle"></div>
+    
+    <button class="pay-button" id="mainPayBtn" onclick="processPayment()">Confirm & Pay Now</button>
+</div>
+
+<script>
+    function processPayment() {
+        const btn = document.getElementById("mainPayBtn");
+        const loader = document.getElementById("loadingCircle");
+
+        loader.style.display = "block";
+        
+        btn.style.display = "none";
+
+        // 3. Wait 2 seconds, then redirect
+        setTimeout(function() {
+            window.location.href = "Quote system.html?status=paid&code=LGEND2026";
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>

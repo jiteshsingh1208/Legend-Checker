@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Checker</title>
+    <style>
+
+        body {
+    text-align: center;
+    font-family: sans-serif;
+    transition: background-color 0.4s ease; /* Smooth color transitions! */
+    padding-top: 50px;
+}
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 80%;
+            max-width: 300px;
+            margin-bottom: 20px; /* Changed 'rigth' to 'bottom' for better spacing */
+        }
+        input:focus {
+            outline: none;
+            border: 2px solid #ffcc00;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+        input:hover {
+            border-color: #666;
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+<body>
+
+
+    <h1>Legend Checker</h1>
+    
+    <input type="number" id="userYear" placeholder="Enter birth year">
+    <br><br>
+    <button id="myBtn">Check Age</button>
+    <button id="myReset">Reset</button>
+
+    <br><br>
+    <img id="legendPic" src="" style="width: 150px;">
+    <h2 id="result"></h2>
+
+    <audio id="victorySound" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+    <audio id="normalSound" src="https://actions.google.com/sounds/v1/cartoon/pop.ogg"></audio>
+    <audio id="errorSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    // 1. Define everything at the top so it's ready to go
+    const Btn = document.getElementById("myBtn");
+    const Rst = document.getElementById("myReset");
+    const display = document.getElementById("result");
+    const inputField = document.getElementById("userYear");
+    
+    // Define sounds here so they are "pre-loaded"
+    const victorySound = document.getElementById("victorySound");
+    const normalSound = document.getElementById("normalSound");
+    const errorSound = document.getElementById("errorSound");
+
+    Btn.onclick = function() {
+        let birthYear = inputField.value;
+        let age = 2026 - birthYear;
+        const pic = document.getElementById("legendPic");
+
+        if (birthYear == "") {
+            console.log("Empty box detected - playing error sound");
+            display.innerText = "Please enter birth year";
+            document.body.style.backgroundColor = "red";
+            pic.src = "";
+            
+            // Play error sound
+            errorSound.pause(); // Stop it if it's already playing
+            errorSound.currentTime = 0;
+            errorSound.play();
+        } 
+        else if (age > 100) {
+            display.innerText = "You are " + age + " - A LEGEND!";
+            document.body.style.backgroundColor = "#ffcc00";
+            pic.src = "https://img.icons8.com/emoji/96/trophy-emoji.png";
+            
+            victorySound.pause();
+            victorySound.currentTime = 0; 
+            victorySound.play();
+        } 
+        else {
+            display.innerText = "You are " + age + " years old";
+            document.body.style.backgroundColor = "green";
+            pic.src = "https://img.icons8.com/emoji/96/smiling-face-with-smiling-eyes.png";
+            
+            normalSound.pause();
+            normalSound.currentTime = 0;
+            normalSound.play();
+        }
+    };
+
+    Rst.onclick = function() {
+        inputField.value = '';
+        inputField.focus();
+        display.innerText = "";
+        document.body.style.backgroundColor = "white";
+        document.getElementById("legendPic").src = "";
+        
+        // Stop all sounds on reset
+        victorySound.pause();
+        normalSound.pause();
+        errorSound.pause();
+    };
+</script>
+
+    <footer style="margin-top: 50px; font-family: sans-serif; color: gray;">
+        <hr>
+        <p>Created with code by <strong>Jitesh Singh</strong></p>
+    </footer>
+</body>
+</html>
